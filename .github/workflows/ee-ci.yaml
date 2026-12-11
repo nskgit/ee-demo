@@ -19,7 +19,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ vars.DOCK_USER }}}/ee-demo
+          images: ${{ vars.DOCK_USER }}/ee-demo
 
       - name: Login to Docker Hub
         uses: docker/login-action@v4
