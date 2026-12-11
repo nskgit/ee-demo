@@ -1,0 +1,37 @@
+name: ee demo build & deploy
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      image: 'ee-demo'
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v7
+
+      - name: setup buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Docker meta
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ vars.DOCK_USER }}}/ee-demo
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCK_USER }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+      
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+
+
+        
