@@ -38,6 +38,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: k test 
-        run: k get all
+        run: |
+          kubectl --context colima get all
 
         
