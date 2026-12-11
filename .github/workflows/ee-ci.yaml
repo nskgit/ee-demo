@@ -38,7 +38,7 @@ jobs:
     needs: [build]
     runs-on: self-hosted
     steps:
-      - name: k test 
+      - name: k deploy 
         run: |
           kubectl --context colima create deploy gist --image=${{ vars.DOCK_USER }}/${{ env.image }}:${{ github.sha }}
           kubectl rollout status deployment/gist --timeout=30s
