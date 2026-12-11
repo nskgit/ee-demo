@@ -32,7 +32,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: ${{ github.sha }}
+          tags: ${{ vars.DOCK_USER }}/${{ env.image }}:${{ github.sha }}
 
   deploy:
     needs: [build]
