@@ -49,7 +49,9 @@ jobs:
           sleep 5
           curl localhost:30007/health
           curl localhost:30007/octocat
+
       - name: cleanup
+        if: always()
         run: |
           kubectl --context colima delete svc/gist-svc
           kubectl --context colima delete deploy/gist
