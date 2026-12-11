@@ -5,7 +5,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     env:
       image: 'ee-demo'
     steps:
@@ -33,5 +33,11 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
 
+  deploy:
+    needs: [build]
+    runs-on: self-hosted
+    steps:
+      - name: k test 
+        run: k get all
 
         
