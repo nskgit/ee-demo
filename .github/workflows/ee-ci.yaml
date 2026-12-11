@@ -46,8 +46,13 @@ jobs:
           kubectl create service nodeport gist-svc --tcp=80:8080 --node-port=30007 && kubectl set selector service gist-svc 'app=gist'
           kubectl get svc
           kubectl get endpoints
+          sleep 5
           curl localhost:30007/health
           curl localhost:30007/octocat
+      - name: cleanup
+        run: |
+          kubectl --context colima delete svc/gist-svc
+          kubectl --context colima delete deploy/gist
 
 
 
