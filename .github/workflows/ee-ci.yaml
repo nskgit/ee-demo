@@ -39,6 +39,9 @@ jobs:
     steps:
       - name: k test 
         run: |
-          kubectl --context colima get all
+          kubectl --context colima create deploy --image=satheshkumarnapoleon/ee-demo
+          sleep 20
+          kubectl get all 
 
+    
         
