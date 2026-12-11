@@ -41,6 +41,7 @@ jobs:
       - name: k test 
         run: |
           kubectl --context colima create deploy gist --image=${{ vars.DOCK_USER }}/${{ env.image }}:${{ github.sha }}
+          kubectl rollout status deployment/gist --timeout=30s
           kubectl --context colima get all
           kubectl --context colima expose service gist-svc --port=80 --target-port=8080
           kubectl get svc
